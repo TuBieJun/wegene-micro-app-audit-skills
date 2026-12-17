@@ -13,15 +13,15 @@
 
 ## 安装与使用
 
-仓库：https://github.com/TuBieJun/wegene-micro-app-audit
+仓库：https://github.com/TuBieJun/wegene-micro-app-audit-skills
 
 本仓库采用单技能布局，根目录即技能目录，`SKILL.md` 为入口。
 
-### 全局安装（Zed）
+### 全局安装
 
 ```sh
 mkdir -p ~/.agents/skills
-git clone https://github.com/TuBieJun/wegene-micro-app-audit.git ~/.agents/skills/wegene-micro-app-audit
+git clone https://github.com/TuBieJun/wegene-micro-app-audit-skills.git ~/.agents/skills/wegene-micro-app-audit
 ```
 
 ### 项目级安装
@@ -30,10 +30,10 @@ git clone https://github.com/TuBieJun/wegene-micro-app-audit.git ~/.agents/skill
 
 ```sh
 mkdir -p .agents/skills
-git clone https://github.com/TuBieJun/wegene-micro-app-audit.git .agents/skills/wegene-micro-app-audit
+git clone https://github.com/TuBieJun/wegene-micro-app-audit-skills.git .agents/skills/wegene-micro-app-audit
 ```
 
-两种方式任选其一；目标目录已存在时不要覆盖。安装后在 Zed 新对话中调用技能。若不使用 Git，也可将根目录的 `SKILL.md`、`report-template.md`、`references.md` 一起复制到上述 `wegene-micro-app-audit` 目录中。
+两种方式任选其一；目标目录已存在时不要覆盖。安装后在新对话中调用技能。若不使用 Git，也可将根目录的 `SKILL.md`、`report-template.md`、`references.md` 一起复制到上述 `wegene-micro-app-audit` 目录中。
 
 安装目录名应为 `wegene-micro-app-audit`，与技能 frontmatter 的 `name` 一致。仅将本仓库打开为普通项目，并不意味着根目录的技能会被自动发现；应安装到客户端支持的技能目录。
 
