@@ -60,6 +60,17 @@ git -C ~/.agents/skills/wegene-micro-app-audit pull --ff-only
 
 已提供完整材料时直接开始；只缺一项时仅询问缺失项。联网读取文献可能需要授权；附件无法获得时会明确报告证据不足。
 
+## 本地缓存
+
+首次使用时，技能会把两个参考仓库浅克隆到技能目录的 `cache/references/`：
+
+- `cache/references/weapp-developer-guide/`：WeGene 开发文档与示例。
+- `cache/references/wegene_weijiedu_example/`：PRS 示例应用。
+
+文献、补充表与 GWAS summary 等素材按微解读编号缓存在 `cache/<微解读编号>/`，同一微解读后续更新代码 ZIP 时可复用，避免重复下载。审核结束后会报告 `cache/` 当前储存占用。
+
+`cache/` 仅保存在本机且被 `.gitignore` 忽略，不进入版本管理；不要提交其中可能出现的真实基因型、私人代码包、凭据或敏感审核报告。
+
 ## 结果
 
 按 no_call/剂量、文献参数、明显计算错误、rsid 读取四项报告：通过、不通过、证据不足或不适用。
@@ -72,7 +83,7 @@ git -C ~/.agents/skills/wegene-micro-app-audit pull --ff-only
 
 ## 安全与隐私
 
-默认静态只读审查，不运行/导入提交代码，不安装其依赖，不上传基因型或 ZIP。压缩包经过路径和资源检查后读取。原始测试材料位于 `test_material/`，已被 Git 忽略；不要提交真实遗传数据、私人代码包、凭据或含敏感信息的审核报告。
+默认静态只读审查，不运行/导入提交代码，不安装其依赖，不上传基因型或 ZIP。压缩包经过路径和资源检查后读取。原始测试材料位于 `test_material/`，本地缓存位于 `cache/`，两者均已被 Git 忽略；不要提交真实遗传数据、私人代码包、凭据或含敏感信息的审核报告。
 
 ## 项目结构
 
@@ -83,7 +94,10 @@ wegene-micro-app-audit/
 ├── references.md        # 来源、复算及审核边界回归场景
 ├── prompt.md            # 需求记录（安装时非必需）
 ├── readme.md            # 安装与使用说明
-└── .gitignore           # 排除本地测试材料
+├── .gitignore           # 排除本地测试材料与 cache/
+└── cache/               # 本地缓存（Git 忽略，首次使用后生成）
+    ├── references/      # weapp-developer-guide、wegene_weijiedu_example
+    └── <微解读编号>/    # 文献与 GWAS summary 素材
 ```
 
 ## 维护与版本管理
